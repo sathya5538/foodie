@@ -1,0 +1,26 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create account</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <input type="text" placeholder="Name" formControlName="name" />
+      <input type="email" placeholder="Email" formControlName="email" />
+      <input type="password" placeholder="Password" formControlName="password" />
+      <input type="password" placeholder="Confirm Password" formControlName="confirmPassword" />
+      <small *ngIf="
+  registerForm.get('confirmPassword')?.touched &&
+  registerForm.get('confirmPassword')?.errors?.['mismatch']
+">
+  Passwords do not match
+</small>
+
+
+      <button type="submit">Create account</button>
+    </form>
+
+    <p class="switch-text">
+      Already a user?
+      <button routerLink="/login" type="button" class="link-btn">Login</button>
+    </p>
+  </div>
+</div>

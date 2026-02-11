@@ -1,0 +1,19 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <input type="email" placeholder="Email" formControlName="email" />
+      <input type="password" placeholder="Password" formControlName="password" />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="switch-text">
+      New here?
+      <button routerLink="/register" type="button" class="link-btn">
+        Create account
+      </button>
+    </p>
+  </div>
+</div>
